@@ -216,7 +216,7 @@ footer ul{margin:6px 0;padding-left:18px}
       <div class="tbl-wrap"><table id="tMega"></table></div>
       <p class="muted" style="margin:8px 0 0">간밤 종가 기준(야후 일봉). 1주 = 5거래일 전, 1개월 = 21거래일 전 종가 대비. 머리글을 누르면 정렬.</p>
     </div>
-    <div class="card" style="margin-top:14px"><h3>Fed 대차대조표 총자산</h3><div id="fed"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Fed 대차대조표 총자산</h3><div id="fed"></div></div><!--watch-start--><div class="card" style="margin-top:14px" id="watchcard"><h3>AI 핵심 종목 <span class="muted" style="font-size:13px;font-weight:500" id="watchasof"></span></h3><div class="tools" id="aiwfilter" role="group" aria-label="분야 필터"></div><div class="tbl-wrap"><table id="tWatch"></table></div></div><!--watch-end-->
     <div class="card" style="margin-top:14px">
       <h3 style="text-align:center;font-size:18px">[미국 특징주]</h3>
       <div class="tools" id="mfilter"></div>
@@ -542,5 +542,34 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{syncBt
 syncBtn();
 })();
 </script>
-</body>
+<!--watch-start--><script>
+(function(){
+  const W={"asof": "12-10 미국 현지 종가 · 전일 대비", "rows": [{"g": "지수", "tk": "^GSPC", "n": "S&P 500", "c": 7046.57, "chg": -2.91}, {"g": "지수", "tk": "^IXIC", "n": "나스닥", "c": 23334.34, "chg": -3.03}, {"g": "지수", "tk": "^SOX", "n": "필라델피아 반도체", "c": 8794.95, "chg": -4.69}, {"g": "M7", "tk": "NVDA", "n": "엔비디아", "c": 125.57, "chg": -5.46}, {"g": "M7", "tk": "MSFT", "n": "마이크로소프트", "c": 441.6, "chg": -3.56}, {"g": "M7", "tk": "AAPL", "n": "애플", "c": 341.43, "chg": -3.08}, {"g": "M7", "tk": "GOOGL", "n": "알파벳", "c": 271.98, "chg": -3.74}, {"g": "M7", "tk": "AMZN", "n": "아마존", "c": 249.89, "chg": -2.97}, {"g": "M7", "tk": "META", "n": "메타", "c": 649.34, "chg": -0.28}, {"g": "M7", "tk": "TSLA", "n": "테슬라", "c": 347.87, "chg": -0.33}, {"g": "메모리·스토리지", "tk": "SKHY", "n": "SK하이닉스 ADR", "c": 124.62, "chg": -6.85}, {"g": "메모리·스토리지", "tk": "MU", "n": "마이크론", "c": 709.77, "chg": -3.97}, {"g": "메모리·스토리지", "tk": "SNDK", "n": "샌디스크", "c": 85.43, "chg": -8.55}, {"g": "메모리·스토리지", "tk": "WDC", "n": "웨스턴디지털", "c": 296.74, "chg": -5.83}, {"g": "메모리·스토리지", "tk": "STX", "n": "씨게이트", "c": 504.57, "chg": -6.2}, {"g": "반도체", "tk": "AMD", "n": "AMD", "c": 407.45, "chg": -6.94}, {"g": "반도체", "tk": "AVGO", "n": "브로드컴", "c": 322.66, "chg": 1.99}, {"g": "반도체", "tk": "TSM", "n": "TSMC", "c": 324.26, "chg": -5.03}, {"g": "반도체", "tk": "QCOM", "n": "퀄컴", "c": 151.96, "chg": -5.6}, {"g": "반도체", "tk": "INTC", "n": "인텔", "c": 53.28, "chg": -7.42}, {"g": "반도체", "tk": "ARM", "n": "Arm", "c": 152.12, "chg": -5.6}, {"g": "반도체", "tk": "MRVL", "n": "마벨", "c": 145.17, "chg": -5.66}, {"g": "반도체 장비", "tk": "ASML", "n": "ASML", "c": 1247.01, "chg": -4.75}, {"g": "반도체 장비", "tk": "LRCX", "n": "램리서치", "c": 177.87, "chg": -7.22}, {"g": "반도체 장비", "tk": "AMAT", "n": "어플라이드", "c": 296.9, "chg": -8.92}, {"g": "반도체 장비", "tk": "KLAC", "n": "KLA", "c": 136.25, "chg": -5.12}, {"g": "광통신·네트워크", "tk": "COHR", "n": "코히런트", "c": 239.19, "chg": -0.65}, {"g": "광통신·네트워크", "tk": "LITE", "n": "루멘텀", "c": 552.6, "chg": -5.15}, {"g": "광통신·네트워크", "tk": "CIEN", "n": "시에나", "c": 233.57, "chg": -11.61}, {"g": "광통신·네트워크", "tk": "ANET", "n": "아리스타", "c": 188.07, "chg": -3.55}, {"g": "AI 인프라·SW", "tk": "NBIS", "n": "네비우스", "c": 90.23, "chg": -9.87}, {"g": "AI 인프라·SW", "tk": "CRWV", "n": "코어위브", "c": 43.93, "chg": -6.41}, {"g": "AI 인프라·SW", "tk": "IREN", "n": "아이렌", "c": 13.74, "chg": -3.85}, {"g": "AI 인프라·SW", "tk": "ORCL", "n": "오라클", "c": 96.76, "chg": -2.61}, {"g": "AI 인프라·SW", "tk": "PLTR", "n": "팔란티어", "c": 180.87, "chg": -4}, {"g": "AI 인프라·SW", "tk": "DELL", "n": "델", "c": 329.99, "chg": -6.79}, {"g": "AI 인프라·SW", "tk": "VRT", "n": "버티브홀딩스", "c": 170.46, "chg": -7.87}, {"g": "사이버보안", "tk": "CRWD", "n": "크라우드스트라이크", "c": 234.57, "chg": -4.79}, {"g": "사이버보안", "tk": "PANW", "n": "팔로알토", "c": 439.12, "chg": -3.67}, {"g": "사이버보안", "tk": "ZS", "n": "지스케일러", "c": 262.33, "chg": -4.63}, {"g": "사이버보안", "tk": "NET", "n": "클라우드플레어", "c": 330.87, "chg": -5.36}, {"g": "전력·에너지", "tk": "GEV", "n": "GE버노바", "c": 691.76, "chg": -6.71}, {"g": "전력·에너지", "tk": "BE", "n": "블룸에너지", "c": 180.31, "chg": -6.86}, {"g": "전력·에너지", "tk": "CAT", "n": "캐터필러", "c": 530.2, "chg": -7.77}, {"g": "전력·에너지", "tk": "VST", "n": "비스트라", "c": 131.62, "chg": -3.96}, {"g": "전력·에너지", "tk": "CEG", "n": "컨스텔레이션", "c": 233.16, "chg": -3.78}, {"g": "전력·에너지", "tk": "OKLO", "n": "오클로", "c": 18.4, "chg": -6.6}, {"g": "우주", "tk": "SPCX", "n": "스페이스X", "c": 139.22, "chg": 0.9}, {"g": "우주", "tk": "RKLB", "n": "로켓랩", "c": 56.67, "chg": -2.39}, {"g": "우주", "tk": "ASTS", "n": "AST스페이스모바일", "c": 24.93, "chg": -7.39}, {"g": "기타", "tk": "IONQ", "n": "아이온큐", "c": 30.02, "chg": -6.68}, {"g": "기타", "tk": "CRCL", "n": "써클", "c": 45.88, "chg": -5.95}, {"g": "기타", "tk": "COIN", "n": "코인베이스", "c": 100.59, "chg": -6.33}]};
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const cls=v=>v>0?'up':v<0?'down':'flat';
+  const pctS=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v),2)+'%';
+  const rows=W.rows.map((r,i)=>({cat:r.g,name:r.n,sym:String(r.tk).replace(/^\^/,''),last:r.c,pct:r.chg,ord:i}));
+  document.getElementById('watchasof').textContent='· '+W.asof;
+  const cols=[
+    {k:'ord',n:'분야',f:x=>'<span class="muted">'+esc(x.cat)+'</span>'},
+    {k:'name',n:'종목',f:x=>'<b>'+esc(x.name)+'</b> <span class="muted">'+esc(x.sym)+'</span>'},
+    {k:'last',n:'종가($)',cls:'r',f:x=>x.last==null?'<span class="muted">–</span>':'<span class="num">'+fmt(x.last,2)+'</span>'},
+    {k:'pct',n:'등락률',cls:'r',f:x=>x.pct==null?'<span class="muted">–</span>':'<span class="num '+cls(x.pct)+'">'+pctS(x.pct)+'</span>'}];
+  const el=document.getElementById('tWatch');let cur=rows,sk='ord',sd=1;
+  function draw(){
+    const r=cur.slice().sort((a,b)=>{const x=a[sk],y=b[sk];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sd;});
+    el.innerHTML='<thead><tr>'+cols.map(c=>'<th class="'+(c.cls||'')+'" data-k="'+c.k+'" scope="col" aria-sort="'+(sk===c.k?(sd>0?'ascending':'descending'):'none')+'">'+c.n+(sk===c.k?'<span class="ar">'+(sd>0?'▲':'▼')+'</span>':'')+'</th>').join('')+'</tr></thead><tbody>'+
+      r.map(x=>'<tr>'+cols.map(c=>'<td class="'+(c.cls||'')+'">'+c.f(x)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  }
+  el.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(sk===k)sd=-sd;else{sk=k;sd=k==='ord'||k==='name'?1:-1;}draw();});
+  const box=document.getElementById('aiwfilter');
+  const cats=['전체'].concat([...new Set(rows.map(r=>r.cat))]);
+  box.innerHTML=cats.map((c,i)=>'<button type="button" class="chipbtn'+(i?'':' on')+'" data-c="'+esc(c)+'" aria-pressed="'+(i?'false':'true')+'">'+esc(c)+'</button>').join(' ');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    box.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+    const c=b.dataset.c;cur=c==='전체'?rows:rows.filter(r=>r.cat===c);draw();});
+  draw();
+})();
+</script><!--watch-end--></body>
 </html>
